@@ -1,6 +1,6 @@
 import { create } from "./create.js"
 const tbody = document.querySelector("#tbody");
-const projectName = document.querySelector("#project-name")
+const projectName = document.querySelector("#project-name");
 
 export function renderTodos(project, projects){    
     tbody.textContent = "";
@@ -14,12 +14,24 @@ export function renderTodos(project, projects){
         const description = create("th", "", "", projectTodo.description)
         const dueDate = create("th", "", "", projectTodo.dueDate)
         const priority = create("th", "", "", projectTodo.priority)
-        const update = create("th", "", "", "Update")
-        const del = create("th", "", "", "Delete")
+        const update = create("th","", "update")
+        const del = create("th", "", "del")
+
+        const updateBtn = create("button", "todoUpdateBtn", "todoUpdateBtn", "Update");
+        const delBtn = create("button", "todoDeleteBtn", "todoDeleteBtn", "Delete");
+        delBtn.dataset.id = projectTodo.id;
+        updateBtn.dataset.id = projectTodo.id;
+        delBtn.dataset.projectId = project.id;
+        updateBtn.dataset.projectId = project.id;
+        update.append(updateBtn);
+        del.append(delBtn);
 
         tr.append(sn, todo, description, dueDate, priority, update, del)
         tbody.append(tr);
+        
     }
+
+   
     
 }
 

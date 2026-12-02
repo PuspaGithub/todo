@@ -2,6 +2,8 @@ import { showDialog, closeDialog, addProjects } from "./addProject.js";
 import { renderProjects } from "./renderProject.js";
 import { showTodoDialog, closeTodoDialog, addTodoFunction } from "./addTodo.js"
 import { renderTodos } from "./renderTodos.js"
+import { deleteTodoDialog } from "./deleteTodoDialog.js";
+import { deleteTodo } from "./deleteTodoFunc.js";
 
 const newProjectBtn = document.querySelector("#new-project-btn");
 const closeProjectDialogBtn = document.querySelector("#cancel-project");
@@ -10,6 +12,9 @@ const projectForm = document.querySelector("#project-form");
 const projectList = document.querySelector("#project-list");
 const addTodo = document.querySelector("#add-todo");
 const todoDialog = document.querySelector("#todo-dialog");
+// const todoDeleteBtn = document.querySelector("#todoDeleteBtn");
+const tbody = document.querySelector("#tbody");
+const deleteConfirmationDialog = document.querySelector("#deleteConfirmationDialog");
 
 let projects = JSON.parse(localStorage.getItem("projects")) ?? [];
 
@@ -56,6 +61,24 @@ export function loadHome() {
         } else if(e.target.id === "submit-todo"){
             e.preventDefault();
             addTodoFunction(projects);
+        }
+    })
+
+    // todoDeleteBtn.addEventListener("click", () => {
+    //     deleteConfirmationDialog.showModal();
+    // })
+
+    tbody.addEventListener("click", (e)=> {
+        if(e.target.id === "todoDeleteBtn"){
+            deleteTodoDialog(e.target);
+        }
+    })
+
+    deleteConfirmationDialog.addEventListener("click", (e) => {
+        if(e.target.id === "cancel-todo-delete-btn"){
+            deleteConfirmationDialog.close();
+        }else if(e.target.id = "delete-todo-confirm-btn"){
+            deleteTodo(e);
         }
     })
 }   
