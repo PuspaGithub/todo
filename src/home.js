@@ -78,7 +78,7 @@ export function loadHome() {
         if(e.target.id === "cancel-todo-delete-btn"){
             deleteConfirmationDialog.close();
         }else if(e.target.id = "delete-todo-confirm-btn"){
-            deleteTodo(e);
+            deleteTodo(e, projects);
         }
     })
 }   

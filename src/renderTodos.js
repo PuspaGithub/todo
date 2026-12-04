@@ -2,7 +2,7 @@ import { create } from "./create.js"
 const tbody = document.querySelector("#tbody");
 const projectName = document.querySelector("#project-name");
 
-export function renderTodos(project, projects){    
+export function renderTodos(project){    
     tbody.textContent = "";
     projectName.textContent = project.name;
     for(let i=0; i<project["todos"].length; i++){
