@@ -4,6 +4,7 @@ import { showTodoDialog, closeTodoDialog, addTodoFunction } from "./addTodo.js"
 import { renderTodos } from "./renderTodos.js"
 import { deleteTodoDialog } from "./deleteTodoDialog.js";
 import { deleteTodo } from "./deleteTodoFunc.js";
+import { updateTodo } from "./updateTodo.js";
 
 const newProjectBtn = document.querySelector("#new-project-btn");
 const closeProjectDialogBtn = document.querySelector("#cancel-project");
@@ -60,7 +61,10 @@ export function loadHome() {
             closeTodoDialog();
         } else if(e.target.id === "submit-todo"){
             e.preventDefault();
-            addTodoFunction(projects);
+            const update = e.target.dataset.update;
+            const projectToUpdate = e.target.dataset.project;
+            const todoId = e.target.dataset.todoId;
+            addTodoFunction(projects, update, projectToUpdate, todoId);
         }
     })
 
@@ -71,6 +75,8 @@ export function loadHome() {
     tbody.addEventListener("click", (e)=> {
         if(e.target.id === "todoDeleteBtn"){
             deleteTodoDialog(e.target);
+        } else if(e.target.id === "todoUpdateBtn"){
+            updateTodo(e, projects);
         }
     })
 
